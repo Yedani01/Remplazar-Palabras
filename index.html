@@ -1,42 +1,34 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aplicaciones Web Front End</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador y Resaltador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    <div style="max-width:800px;margin:24px auto;font-family:Arial, sans-serif">
-        <h1>Buscador y Reemplazo</h1>
+  <div class="contenedor">
+    <h1 class="titulo"> Buscador de Palabras</h1>
 
-        <label for="bloque-texto">Texto:</label>
-        <textarea id="bloque-texto" rows="6" style="width:100%;padding:8px;margin-bottom:8px" placeholder="Introduce aquí el texto donde buscar..."></textarea>
+    <label for="bloque-texto">Texto o párrafo:</label>
+    <textarea id="bloque-texto" rows="4" placeholder="Escribe o pega tu texto..."></textarea>
 
-        <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
-            <div style="flex:1">
-                <label for="in_palabra">Palabra a buscar:</label>
-                <input id="in_palabra" type="text" style="width:100%;padding:6px" placeholder="Palabra a buscar">
-            </div>
-            <div style="flex:1">
-                <label for="in_reemplazo">Texto de reemplazo:</label>
-                <input id="in_reemplazo" type="text" style="width:100%;padding:6px" placeholder="Texto que reemplazará las coincidencias">
-            </div>
-            <div style="display:flex;flex-direction:column;gap:6px">
-                <button id="btn_buscar" style="padding:8px 12px">Buscar</button>
-                <button id="btn_reemplazar" style="padding:8px 12px">Reemplazar</button>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:6px">
-                <button id="btn_limpiar" style="padding:8px 12px">Limpiar</button>
-            </div>
-        </div>
+    <label for="in_palabra">Palabra a buscar:</label>
+    <input type="text" id="in_palabra" placeholder="Palabra a resaltar">
 
-        <div style="margin-bottom:8px">Coincidencias encontradas: <span id="contador-coincidencias">0</span></div>
+  <label for="in_reemplazo">Texto de reemplazo:</label>
+  <input type="text" id="in_reemplazo" placeholder="Texto que reemplazará las coincidencias">
 
-        <div id="resultado" style="white-space:pre-wrap;padding:12px;border:1px solid #ddd;background:#fafafa;min-height:80px">
-            <p class="text-muted">Aquí aparecerá el texto con la palabra resaltada o reemplazada.</p>
-        </div>
-    </div>
+   <button class="btn-glass" type="button" id="btn_buscar">Buscar y Resaltar</button>
+   <button class="btn-glass" type="button" id="btn_reemplazar">Reemplazar</button>
+   <button class="btn-glass" type="button" id="btn_limpiar">Limpiar Todo</button>
 
-    <script src="./controller/index.js"></script>
+
+    <h3 class="subtitulo">Resultado: <span id="contador-coincidencias">0</span></h3>
+    <div id="resultado">Aquí aparecerá el texto con las palabras resaltadas.</div>
+  </div>
+
+  <script src="./bundle.js"></script>
 </body>
 </html>
